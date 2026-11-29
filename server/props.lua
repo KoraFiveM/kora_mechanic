@@ -103,7 +103,7 @@ local function vehicleNear(src, plate)
     if not ped or ped == 0 then return nil end
     local origin, limit = GetEntityCoords(ped), Config.propsSave.distance
     for _, vehicle in ipairs(GetAllVehicles()) do
-        if normalisePlate(GetVehicleNumberPlateText(vehicle)) == plate and #(GetEntityCoords(vehicle) - origin) <= limit then
+        if #(GetEntityCoords(vehicle) - origin) <= limit and normalisePlate(GetVehicleNumberPlateText(vehicle)) == plate then
             return vehicle
         end
     end
