@@ -50,6 +50,15 @@ _G.exports = { kora_core = {
     saveVehicleProperties = function(_, plate, props) saved[#saved + 1] = { plate = plate, props = props } return true end,
 } }
 
+-- Same contract as Kora.vehicle.normalizePlate for the options props.lua passes.
+_G.Kora = { vehicle = { normalizePlate = function(value, options)
+    if type(value) ~= 'string' then return nil, 'invalid_type' end
+    local plate = value:gsub('^%s+', ''):gsub('%s+$', ''):upper()
+    if plate == '' then return nil, 'empty' end
+    if #plate > options.maxLength then return nil, 'too_long' end
+    return plate
+end } }
+
 dofile(repoRoot .. 'server/props.lua')
 local save = handlers['qb-mechanicjob:server:SaveVehicleProps']
 
