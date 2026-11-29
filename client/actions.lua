@@ -1,6 +1,4 @@
-local function notify(message, kind)
-    Kora.notify.send({ title = 'Vehicle service', message = message, type = kind or 'info' })
-end
+local notify = Kora.notify.scope('Vehicle service', 'info')
 
 local function playerJob()
     return exports.kora_core:getPlayerData({ 'job' })

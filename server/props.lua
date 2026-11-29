@@ -95,9 +95,7 @@ local function sanitizeProps(props, tuning)
 end
 
 local function normalisePlate(plate)
-    if type(plate) ~= 'string' or #plate > 12 then return nil end
-    plate = plate:gsub('^%s+', ''):gsub('%s+$', ''):upper()
-    return plate ~= '' and plate or nil
+    return (Kora.vehicle.normalizePlate(plate, { maxLength = 12, whitespace = 'preserve', characters = 'any' }))
 end
 
 local function vehicleNear(src, plate)
