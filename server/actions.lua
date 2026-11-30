@@ -1,9 +1,7 @@
 local permits = {}
 local permitCounter = 0
 
-local function notify(src, message, kind)
-    Kora.notify.send(src, { title = 'Vehicle service', message = message, type = kind or 'error' })
-end
+local notify = Kora.notify.scope('Vehicle service', 'error')
 
 local function getVehicle(src, netId)
     return Kora.world.resolveNetworkEntity(src, netId, {
