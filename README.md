@@ -1,3 +1,6 @@
+> **Legacy: not part of the Kora 1.0 release.** This resource is kept for reference. It is not installed by the
+> Kora installer or the txAdmin recipe and is not covered by release support.
+
 # kora_mechanic
 
 Vehicle service and damage gameplay for this kora_lib server.
