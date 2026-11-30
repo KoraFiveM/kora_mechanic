@@ -7,7 +7,7 @@ name 'kora_mechanic'
 -- Keep the legacy resource name resolvable for exports['qbmechanic'] callers.
 provide 'qbmechanic'
 provide 'qb-mechanicjob'
-author 'qbcore2'
+author 'Jamie'
 version '1.0.0'
 description 'Job-gated vehicle repairs, roadside assistance, bodyshop cosmetics, and configurable vehicle wear.'
 
