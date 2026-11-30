@@ -3,7 +3,9 @@
 
 # kora_mechanic
 
-Vehicle service and damage gameplay for this kora_lib server.
+Vehicle service and damage gameplay for the Kora framework: job-gated repairs, roadside assistance, bodyshop cosmetics and configurable vehicle wear.
+
+## Features
 
 * `mechanic`, and any on-duty `automotive` job, can repair vehicles. The named
   `roadside` job is automotive but is deliberately limited to stabilisation:
@@ -24,7 +26,15 @@ when it ends. The server validates duty, role, networked vehicle, range, garage
 location and any configured consumable before asking the client that controls
 the vehicle to apply the native change.
 
-## qb-mechanicjob compatibility
+## Requirements
+
+`kora_lib`, `kora_core`, `kora_target`. The normal install path is the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe); manually, `ensure kora_lib`, `kora_core`, `kora_target`, then `ensure kora_mechanic`.
+
+## Configuration
+
+All tuning is in `config.lua`.
+
+## Compatibility
 
 The resource provides `qb-mechanicjob`. The server event `qb-mechanicjob:server:SaveVehicleProps(props)` (sent by stock qb-garages on deposit) is accepted when the caller is within `Config.propsSave.distance` of a vehicle carrying `props.plate` and either owns that plate or is an on-duty non-roadside automotive worker. Differences from stock:
 
