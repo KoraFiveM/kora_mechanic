@@ -1,7 +1,7 @@
 -- Client damage worker: started by kora_lib cache seat/vehicle changes, no idle loop.
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
 local testDir = scriptDir .. '../'
-local repoRoot = testDir .. '../'
+local repoRoot = testDir .. '../../'
 package.path = testDir .. '?.lua;' .. package.path
 local h = require('harness')
 
